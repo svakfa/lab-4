@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дорожные знаки</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    p { margin: 0 0 16px; }
+    img { height: 100px; margin-right: 18px; vertical-align: middle; }
+    .tooltip { position: relative; }
+    .tooltip .ui-tooltip {
+      position: absolute;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 5px;
+      z-index: 1;
+    }
+  </style>
+  <script>
+    $(function () {
+      $(document).tooltip({
+        items: "img",
+        content: function () {
+          var $element = $(this);
+          if ($element.is("img")) {
+            return $element.data('hint');
+          }
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <p>
+    <img src="img/signs/1_10.svg" alt="Выезд на набережную" class="tooltip" data-hint="1.10 Выезд на набережную">
+    <img src="img/signs/1_15.svg" alt="Скользкая дорога" class="tooltip" data-hint="1.15 Скользкая дорога">
+    <img src="img/signs/1_21.svg" alt="Двустороннее движение" class="tooltip" data-hint="1.21 Двустороннее движение">
+    <img src="img/signs/1_27.svg" alt="Дикие животные" class="tooltip" data-hint="1.27 Дикие животные">
+    <img src="img/signs/1_29.svg" alt="Боковой ветер" class="tooltip" data-hint="1.29 Боковой ветер">
+  </p>
+  <p>
+    <img src="img/signs/2_1.svg" alt="Главная дорога" class="tooltip" data-hint="2.1 Главная дорога">
+    <img src="img/signs/2_3_1.svg" alt="Пересечение со второстепенной дорогой" class="tooltip" data-hint="2.3.1 Пересечение со второстепенной дорогой">
+    <img src="img/signs/2_5.svg" alt="Движение без остановки запрещено" class="tooltip" data-hint="2.5 Движение без остановки запрещено">
+    <img src="img/signs/2_6.svg" alt="Преимущество встречного движения" class="tooltip" data-hint="2.6 Преимущество встречного движения">
+    <img src="img/signs/2_7.svg" alt="Преимущество перед встречным движением" class="tooltip" data-hint="2.7 Преимущество перед встречным движением">
+  </p>
+  <p>
+    <img src="img/signs/3_4.svg" alt="Движение грузовых автомобилей запрещено" class="tooltip" data-hint="3.4 Движение грузовых автомобилей запрещено">
+    <img src="img/signs/3_7.svg" alt="Движение с прицепом запрещено" class="tooltip" data-hint="3.7 Движение с прицепом запрещено">
+    <img src="img/signs/3_10.svg" alt="Движение пешеходов запрещено" class="tooltip" data-hint="3.10 Движение пешеходов запрещено">
+    <img src="img/signs/3_13.svg" alt="Ограничение высоты" class="tooltip" data-hint="3.13 Ограничение высоты">
+    <img src="img/signs/3_19.svg" alt="Разворот запрещён" class="tooltip" data-hint="3.19 Разворот запрещён">
+  </p>
+</body>
+</html>
